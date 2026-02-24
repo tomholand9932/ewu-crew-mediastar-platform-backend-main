@@ -1,0 +1,389 @@
+components:
+  schemas:
+    Login:
+      type: object
+      required:
+        - email
+        - password
+        - remember
+      properties:
+        email:
+          type: string
+          description: Email to use for login.
+        password:
+          type: string
+          description: Password to use for login.
+        remember:
+          type: boolean
+          default: false
+          description: Remember me to extent the login session of user.
+
+    Register:
+      type: object
+      required:
+        - email
+        - password
+        - userName
+      properties:
+        firstName:
+          type: string
+          #        pattern: '^[A-Za-z0-9 _-]*$'
+          description: User First Name
+        lastName:
+          type: string
+          #        pattern: '^[A-Za-z0-9 _-]*$'
+          description: User Last Name
+        phone:
+          type: string
+          description: User Phone number
+        email:
+          type: string
+          #        pattern: '^[a-zA-z0-9._%+-]+@[a-zA-z0-9.-]+\.[a-zA-z]{2,4}$'
+          description: Email.
+        password:
+          type: string
+          #        pattern: '^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^*-]).{8,}$'
+          description: Password must contain at least 8 characters, 1 lower case character, 1 upper case charter, 1 digit and one of the special charter [#?!@$%^*-].
+        userName:
+          type: string
+          #        pattern: '^[A-Za-z0-9 _-]*$'
+          description: Unique username for the user
+
+    ForgotPassword:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          description: Email.
+
+    VerifyEmail:
+      type: object
+      required:
+        - emailToken
+      properties:
+        emailToken:
+          type: string
+          description: Token received in the Email link.
+
+    VerifyOtp:
+      type: object
+      required:
+        - otp
+        - email
+        - rememberMe
+      properties:
+        otp:
+          type: string
+          description: OTP received in email
+        email:
+          type: string
+          description: Logged in user email.
+        remember:
+          type: boolean
+          description: Remember me to extent the login session of user.
+          default: false
+
+    ResetPassword:
+      type: object
+      required:
+        - password
+        - resetToken
+      properties:
+        password:
+          type: string
+          description: Password to update with
+        resetToken:
+          type: string
+          description: Reset token received in the email link.
+
+/auth/login:
+  post:
+    summary: Login to the application
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Login'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/register:
+  post:
+    summary: Register to the application
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Register'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/forgot-password:
+  post:
+    summary: Forgot password
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ForgotPassword'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/verify-email:
+  post:
+    summary: VerifyEmail
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/VerifyEmail'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/request-email-verification:
+  post:
+    summary: Request Email Verification
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ForgotPassword'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/verify-otp:
+  post:
+    summary: Verify OTP
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/VerifyOtp'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/reset-password:
+  post:
+    summary: Reset Password
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResetPassword'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/resend-otp:
+  post:
+    summary: Resend OTP
+    tags: [ Auth ]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ForgotPassword'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'
+
+/auth/logout:
+  get:
+    summary: Logout
+    tags: [ Auth ]
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_200'
+      '400':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_400'
+      '500':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_500'
+      '422':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Response_422'

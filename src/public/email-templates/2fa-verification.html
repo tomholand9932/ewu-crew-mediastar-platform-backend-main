@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Foia Vault 2fa Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer {
+            padding: 10px;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        span {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>FOIA Vault (2FA) Authentication</h1>
+    </div>
+    <div class="content">
+        <p>Dear user,</p>
+        <p>You are receiving this email because a request was made for a one-time code that can be used for
+            authentication.</p>
+        <p>Please enter the following code for verification</p>
+        <p>You should also be able to enter the OTP and if it's correct it redirects you right away like Apple does.</p>
+        <span class="button">{{code}}</span>
+    </div>
+    <div class="footer">
+        <p>Thank you,<br>FOIA Vault</p>
+    </div>
+</div>
+</body>
+</html>

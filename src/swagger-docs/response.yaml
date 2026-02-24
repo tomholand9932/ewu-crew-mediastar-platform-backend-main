@@ -1,0 +1,79 @@
+components:
+  schemas:
+    Response_200:
+      type: object
+      description: Success Response
+      properties:
+        status:
+          type: boolean
+          default: true
+          description: Status of the API response
+        message:
+          type: string
+          description: Any message with the API response
+        data:
+          type: object
+          additionalProperties:
+            oneOf:
+              - type: string
+          description: Any data in returned from API
+    Response_500:
+      type: object
+      description: Error Response
+      properties:
+        status:
+          type: boolean
+          default: false
+          description: Status of the API response
+        message:
+          type: string
+          description: Any message with the API response
+        error:
+          type: object
+          additionalProperties:
+            oneOf:
+              - type: string
+          description: Any error in case of API fails
+    Response_404:
+      description: Not Found
+    Response_422:
+      description: Content not recognized
+    Response_400:
+      type: object
+      description: Error Response
+      properties:
+        status:
+          type: boolean
+          default: false
+          description: Status of the API response
+        message:
+          type: string
+          description: Any message with the API response
+
+#  G_D_RESPONSE:
+#    200:
+#      schema:
+#        $ref: '#/definitions/Response_200'
+#    400:
+#      schema:
+#        $ref: '#/definitions/Response_400'
+#    500:
+#      schema:
+#        $ref: '#/definitions/Response_500'
+#    404:
+#      schema:
+#        $ref: '#/definitions/Response_404'
+#
+#  OTHER_RESPONSE:
+#    200:
+#      schema:
+#        $ref: '#/definitions/Response_200'
+#    400:
+#      schema:
+#        $ref: '#/definitions/Response_400'
+#    500:
+#      schema:
+#        $ref: '#/definitions/Response_500'
+#    422:
+#      schema:
+#        $ref: '#/definitions/Response_422'
